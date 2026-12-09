@@ -1,0 +1,94 @@
+# API SECURITY RISK ANALYSIS
+## Future Interns – Cyber Security Internship
+### Task 3
+
+## 1. Introduction
+
+The objective of this task is to understand API security risks by testing sample API endpoints using Postman. The assessment focuses on authentication, authorization, input validation, rate limiting, HTTP methods, and response security headers.
+
+## 2. Tools Used
+
+- Postman
+- JSONPlaceholder API
+- HTTPBin API
+- GitHub
+
+## 3. API Endpoints Tested
+
+| Test | Endpoint | Method |
+|---|---|---|
+| Get All Users | jsonplaceholder.typicode.com/users | GET |
+| Get Individual User | jsonplaceholder.typicode.com/users/1 | GET |
+| Invalid User | jsonplaceholder.typicode.com/users/999 | GET |
+| Create User | jsonplaceholder.typicode.com/users | POST |
+| Update User | jsonplaceholder.typicode.com/users/1 | PUT |
+| Delete User | jsonplaceholder.typicode.com/users/1 | DELETE |
+| Authentication Test | httpbin.org/bearer | GET |
+| Rate Limit Response | httpbin.org/status/429 | GET |
+| Input Validation | jsonplaceholder.typicode.com/users | POST |
+
+## 4. Observations and Findings
+
+### A. Authentication Testing
+The HTTPBin Bearer endpoint was tested without a token and with a test Bearer token. The endpoint returned different responses depending on token presence.
+
+Finding: This demonstrates basic token-presence checking. It does not verify whether a real application validates token identity, expiry, signature, or permissions.
+
+### B. Input Validation
+A POST request was sent with an empty name, numeric username, and invalid email format.
+
+Finding: Input validation should be enforced by APIs to prevent malformed or unexpected data. The mock API response alone does not establish a production vulnerability.
+
+### C. Rate Limiting
+The HTTPBin status endpoint was used to produce an HTTP 429 response.
+
+Finding: HTTP 429 represents Too Many Requests. This test demonstrates the response code but does not prove that an API has effective rate limiting.
+
+### D. Response Security Headers
+The response headers of the JSONPlaceholder users endpoint were inspected.
+
+Observed:
+- Cache-Control: Present
+- Strict-Transport-Security: Not observed
+- X-Content-Type-Options: Not observed
+- Content-Security-Policy: Not observed
+
+Finding: These headers should be reviewed according to the API's deployment and client context. Their absence in one sample response is not by itself proof of a security vulnerability.
+
+### E. API Operations
+GET, POST, PUT, and DELETE requests were tested. The API returned responses for retrieving, creating, updating, and deleting sample user data.
+
+Finding: Testing different HTTP methods helps understand endpoint behavior. JSONPlaceholder is a mock API, so write operations are simulated and are not permanently stored.
+
+## 5. Potential Risks and Recommended Remediation
+
+| Potential Risk | Possible Impact | Recommended Remediation |
+|---|---|---|
+| Weak authentication | Unauthorized access | Validate token signature, expiry, and identity |
+| Missing authorization checks | Users may access other users' data | Enforce role-based and object-level access controls |
+| Poor input validation | Invalid or malicious input | Validate data types, formats, lengths, and required fields |
+| Missing rate limiting | Abuse and service disruption | Apply per-user or per-IP rate limits |
+| Insecure response configuration | Increased exposure to certain attacks | Review and configure appropriate security headers |
+
+Note: These are general API security risks to investigate, not confirmed vulnerabilities in the sample services.
+
+## 6. Security Recommendations
+
+1. Use strong authentication mechanisms such as securely validated OAuth 2.0 or JWT.
+2. Apply authorization checks to every protected endpoint.
+3. Validate all incoming request data on the server.
+4. Implement rate limiting and request throttling.
+5. Use HTTPS for all API communication.
+6. Avoid exposing sensitive information in API responses.
+7. Log and monitor suspicious API activity.
+8. Review security headers and API configurations regularly.
+
+## 7. Conclusion
+
+This task provided practical experience in testing API endpoints using Postman. Different HTTP methods, authentication behavior, input validation, rate-limit responses, and response headers were examined.
+
+The exercise helped identify important areas that developers should review when securing APIs. Further testing against an authorized, real application would be required to confirm actual vulnerabilities.
+
+## 8. Evidence
+
+Screenshots of the Postman requests and response results are included in the Task3_Screenshots folder. The exported Postman collection is also included in this GitHub repository.
