@@ -60,6 +60,14 @@ GET, POST, PUT, and DELETE requests were tested. The API returned responses for 
 
 Finding: Testing different HTTP methods helps understand endpoint behavior. JSONPlaceholder is a mock API, so write operations are simulated and are not permanently stored.
 
+### F. Authorization Testing
+
+Authorization determines whether an authenticated user has permission to access a particular resource or perform an action.
+
+The sample APIs used in this assessment do not provide separate user roles or protected accounts. Therefore, role-based and object-level authorization could not be fully tested.
+
+**Recommendation:** Real applications should verify user permissions on every protected endpoint and prevent users from accessing another user's data without authorization.
+
 ## 5. Potential Risks and Recommended Remediation
 
 | Potential Risk | Possible Impact | Recommended Remediation |
