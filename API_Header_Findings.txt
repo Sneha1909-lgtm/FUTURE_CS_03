@@ -1,0 +1,17 @@
+API Response Header Analysis
+
+Endpoint:
+https://jsonplaceholder.typicode.com/users
+
+Headers Observed:
+1. Cache-Control – Present
+2. Strict-Transport-Security – Not observed
+3. X-Content-Type-Options – Not observed
+4. Content-Security-Policy – Not observed
+
+Observation:
+The API response contains Cache-Control.
+Other selected security headers were not observed in the inspected response.
+
+Note:
+Further context-specific testing is required before classifying missing headers as security vulnerabilities.
